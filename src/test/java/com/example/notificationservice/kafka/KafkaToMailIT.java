@@ -27,7 +27,7 @@ class KafkaToMailIT extends GreenMailSupport {
     void sendsMailOnCreateEvent() throws Exception {
         kafkaTemplate.send("user-events", new UserEvent("CREATE", "kafka@example.com", 30)).get();
 
-        Thread.sleep(800); // ждём доставку письма
+        Thread.sleep(800); 
 
         MimeMessage[] msgs = greenMail.getReceivedMessages();
         assertThat(msgs).hasSize(1);
